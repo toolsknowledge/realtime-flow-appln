@@ -1,0 +1,38 @@
+1) create proper directory structure
+
+realtime-flow
+        data.csv
+        linear.py
+        requirements.txt
+
+
+2) test application locally
+
+        > python -m venv venv
+        > source venv/bin/activate
+        > python -m pip install -r requirements.txt
+        > python -m uvicorn linear:app --reload
+
+        > http://127.0.0.1:8000/docs
+
+
+3) download the additional libraries
+            pytest
+            httpx
+
+    > python -m pip install -r requirements.txt
+
+
+4) create .gitignore file
+
+
+5) push code to github
+
+            > git init
+
+            > git config --global user.name "toolsknowledge"
+            > git config --global user.email "samba.pendela@gmail.com"
+            > git add .
+            > git commit -m "appln ready"
+            > git remote add origin https://github.com/toolsknowledge/realtime-flow-appln.git
+            > git push -u origin main
