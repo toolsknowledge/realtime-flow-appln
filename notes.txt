@@ -36,3 +36,89 @@ realtime-flow
             > git commit -m "appln ready"
             > git remote add origin https://github.com/toolsknowledge/realtime-flow-appln.git
             > git push -u origin main
+
+6) create dev branch and push the code
+
+        > git switch -c dev
+
+        > git push -u origin dev
+
+        > git branch -a
+
+7) add collabrators
+
+8) create branch1 for developer1
+          branch2 for developer2
+
+        developer1
+        **********
+        > cd Desktop
+        > git clone https://github.com/toolsknowledge/realtime-flow-appln.git linear-dev1
+        > code .
+        > cd linear-dev1
+        > git switch -c branch1 origin/dev
+
+        add developer1.txt
+
+        > git add .
+        > git commit -m "developer1.txt file added"
+        > git push -u origin branch1
+
+
+        developer2
+        **********
+        > cd Desktop
+        > git clone https://github.com/toolsknowledge/realtime-flow-appln.git linear-dev2
+        > code .
+        > cd linear-dev2
+        > git switch -c branch2 origin/dev
+
+        add developer2.txt
+
+        > git add .
+        > git commit -m "developer2.txt file added"
+        > git push -u origin branch2
+
+9) pull the code
+        > git pull
+
+
+10) install Docker Desktop
+        > docker --version
+        > docker compose version
+
+11) create Docker Image
+
+        .dockerignore
+        Dockerfile
+
+12) create docker image and run locally
+
+         # build the docker image
+        docker build -t linear-regression-api:v1 .
+        
+        # know the available images
+        docker images
+
+        # run the docker image (container)
+                docker run -d \
+        --name linear-regression-container \
+        -p 8010:8010 \
+        linear-regression-api:v1
+
+
+
+        # remove docker images
+        docker rmi ID
+
+        # remove the container
+        docker rm container-name
+        
+
+        # know the running containers
+        docker ps
+
+launch the below URL
+        > http://127.0.0.1:8010/docs
+
+
