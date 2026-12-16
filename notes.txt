@@ -122,3 +122,69 @@ launch the below URL
         > http://127.0.0.1:8010/docs
 
 
+
+Step 13.
+        check container running status
+
+        > docker images
+
+        > docker ps
+
+        > docker start CONTAINER ID
+
+        > http://127.0.0.1:8010/docs
+
+
+
+Step 14.
+        create repo in Docker Hub
+
+        in general we will use Docker Hub to store "Docker Images"
+
+        repository name : linear-regression-api
+        Visibility : public (recomended : private)
+        Short Description : Linear Regression FastAPI Application
+
+        URL : docker.io/excelr/linear-regression-api
+
+
+Step 15.
+        connect to repo
+
+        > docker login
+
+        Login Succeeded
+
+Step 16.
+        build docker image compatable with AWS (linux)
+
+        docker buildx build \
+  --platform linux/amd64 \
+  --load \
+  -t excelr/linear-regression-api:v1 .
+
+        buildx - advanced docker image builder
+        --platform linux/amd64 -- build for intel systems/linux
+        --load -- load image from Docker Desktop
+        -t - name of the new image
+
+docker images
+
+Step 17.
+        push latest image to Docker Hub
+
+        docker push excelr/linear-regression-api:v1
+
+        v1: digest: sha256:0df24822cda6f2eca4f24a838edf410793c44f3ccbd9debbb2bdacd3fd279dc7 size: 856
+
+Step 18.
+        pull image from Docker Hub (Docker Desktop)
+
+        > docker rmi excelr/linear-regression-api:v1 (Docker Desktop)
+        > docker pull --platform linux/amd64 excelr/linear-regression-api:v1 (Downloading from Docker Hub)
+        > docker run -d \
+  --name linear-regression-api-test \
+  -p 8011:8010 \
+  excelr/linear-regression-api:v1
+
+  http://127.0.0.1:8011/docs
